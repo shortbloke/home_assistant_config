@@ -1,8 +1,4 @@
-broadbandquality:
-  title: 'Broadband Quality'
-  url: 'https://www.thinkbroadband.com/broadband/monitoring/quality/share/REMOVED.png'
-  icon: mdi:chart-areaspline
-
+#### iframe.yaml ####
 environment:
   title: 'Environment'
   url: 'http://192.168.0.164:3000/dashboard/db/environment?from=1504145805346&to=1504167405346&orgId=1&theme=light'
