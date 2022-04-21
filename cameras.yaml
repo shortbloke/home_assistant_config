@@ -1,6 +1,0 @@
-####################################################
-#                    Cameras                       #
-####################################################
-- platform: generic
-  still_image_url: "https://www.thinkbroadband.com/broadband/monitoring/quality/share/REMOVED.png"
-  name: broadbandquality
