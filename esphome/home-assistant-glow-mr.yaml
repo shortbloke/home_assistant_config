@@ -59,6 +59,8 @@ api:
         - button.press:
             id: button_reset_total
 
+  encryption:
+    key: !secret home_assistant_glow_mr__encryption_key
 ota:
   platform: esphome
 
