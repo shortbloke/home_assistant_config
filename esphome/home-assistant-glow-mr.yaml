@@ -53,8 +53,8 @@ improv_serial:
 
 # Enable Home Assistant API
 api:
-  services:
-    - service: reset_total_energy
+  actions:
+    - action: reset_total_energy
       then:
         - button.press:
             id: button_reset_total
