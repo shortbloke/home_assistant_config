@@ -10,6 +10,29 @@ input_select:
       - finished
     icon: mdi:car-electric
 
+##################################################
+## Energy from calculated charge power (car-side, replaces smart plug)
+##################################################
+sensor:
+  - platform: integration
+    source: sensor.tesla_charge_power_calculated
+    name: Tesla Charging Energy
+    unique_id: tesla_charging_energy
+    unit_prefix: k
+    unit_time: h
+    round: 3
+    method: left
+
+utility_meter:
+  tesla_charging_energy_today:
+    name: Tesla Charging Energy Today
+    source: sensor.tesla_charging_energy
+    cycle: daily
+  tesla_charging_energy_this_month:
+    name: Tesla Charging Energy This Month
+    source: sensor.tesla_charging_energy
+    cycle: monthly
+
 template:
 - sensor:
   - unit_of_measurement: GBP
@@ -21,11 +44,11 @@ template:
     name: Tesla Charging Cost Today
     availability: >
       {{ has_value('sensor.electricity_unit_price') and
-         has_value('sensor.tesla_charger_today_s_consumption') }}
+         has_value('sensor.tesla_charging_energy_today') }}
     state: >
       {{ (
         states('sensor.electricity_unit_price') | float(0) *
-        states('sensor.tesla_charger_today_s_consumption') | float(0)
+        states('sensor.tesla_charging_energy_today') | float(0)
       ) | round(4) }}
 - sensor:
   - unit_of_measurement: GBP
@@ -37,9 +60,9 @@ template:
     name: Tesla Charging Cost This Month
     availability: >
       {{ has_value('sensor.electricity_unit_price') and
-         has_value('sensor.tesla_charger_this_month_s_consumption') }}
+         has_value('sensor.tesla_charging_energy_this_month') }}
     state: >
       {{ (
         states('sensor.electricity_unit_price') | float(0) *
-        states('sensor.tesla_charger_this_month_s_consumption') | float(0)
+        states('sensor.tesla_charging_energy_this_month') | float(0)
       ) | round(4) }}

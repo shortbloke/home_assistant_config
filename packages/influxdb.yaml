@@ -83,9 +83,9 @@ influxdb:
       - sensor.loft2_today_s_consumption
       - sensor.loft2_total_consumption
       - sensor.loft_8way_this_month_s_consumption
-      - sensor.tesla_charger_current_consumption
-      - sensor.tesla_charger_this_month_s_consumption
-      - sensor.tesla_charger_today_s_consumption
+      - sensor.tesla_charge_power_calculated
+      - sensor.tesla_charging_energy_this_month
+      - sensor.tesla_charging_energy_today
       - sensor.tesla_charging_cost_today
       - sensor.tesla_charging_cost_this_month
       - sensor.loft_total_power_now

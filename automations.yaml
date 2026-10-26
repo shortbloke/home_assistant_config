@@ -107,7 +107,7 @@
       entity_id: switch.lwrf_hall_socket_2
   mode: single
 - id: '1615647990496'
-  alias: "Action & Alert: Fraser's TV turned on after curfew"
+  alias: 'Action & Alert: Fraser''s TV turned on after curfew'
   description: ''
   triggers:
   - trigger: state
@@ -154,7 +154,7 @@
       delay: 00:00:05
   mode: single
 - id: '1615648465209'
-  alias: "Action & Alert: Turn off power to Fraser's TV 30 minutes after curfew"
+  alias: 'Action & Alert: Turn off power to Fraser''s TV 30 minutes after curfew'
   description: ''
   triggers:
   - trigger: time
@@ -182,7 +182,7 @@
       entity_id: switch.lwrf_loft_fraser_tv
   mode: single
 - id: '1615648558972'
-  alias: "Schedule: Restore power to Fraser's TV"
+  alias: 'Schedule: Restore power to Fraser''s TV'
   description: ''
   triggers:
   - trigger: time
@@ -962,7 +962,7 @@
   description: ''
   triggers:
   - entity_id:
-    - sensor.tesla_charger_current_consumption
+    - sensor.tesla_charge_power_calculated
     above: '100'
     trigger: numeric_state
     for:
@@ -982,7 +982,7 @@
   description: ''
   triggers:
   - entity_id:
-    - sensor.tesla_charger_current_consumption
+    - sensor.tesla_charge_power_calculated
     trigger: numeric_state
     for:
       hours: 0
@@ -1134,12 +1134,14 @@
   variables:
     solar: '{{ states(''sensor.owl_solar_generating'') | float(0) }}'
     house: '{{ states(''sensor.owl_electricity_power'') | float(0) }}'
-    voltage: '{{ states(''sensor.tesla_charger_voltage'') | float(230) }}'
+    voltage: '{% set v = states(''sensor.tesla_ble_charge_voltage'') | float(0) %}{{
+      v if v > 100 else 230 }}'
     soc: '{{ states(''sensor.tesla_ble_charge_level'') | float(0) }}'
     soc_limit: '{{ states(''sensor.tesla_ble_charge_limit'') | float(100) }}'
     current_setting: '{{ states(''number.tesla_ble_charging_amps'') | float(0) }}'
     charger_on: '{{ is_state(''switch.tesla_ble_charger'',''on'') }}'
-    car_power: '{{ (voltage * current_setting) if charger_on else 0 }}'
+    car_power: '{{ states(''sensor.tesla_charge_power_calculated'') | float(0) if
+      charger_on else 0 }}'
     excess_power: '{{ solar - (house - car_power) }}'
     allowed_import: 200
     available_power: '{{ excess_power + allowed_import }}'
@@ -1160,8 +1162,10 @@
       seconds: 0
   conditions:
   - condition: template
-    value_template: >
-      {{ state_attr('climate.downstairs_thermostat', 'temperature') is number }}
+    value_template: '{{ state_attr(''climate.downstairs_thermostat'', ''temperature'')
+      is number }}
+
+      '
   actions:
   - action: input_number.set_value
     target:
@@ -1243,7 +1247,25 @@
     target:
       entity_id: climate.downstairs_thermostat
     data:
-      temperature: '{{ states(''input_number.thermostat_stored_temp'') | float(15) }}
+      temperature: '{{ states(''input_number.thermostat_stored_temp'') | float(15)
+        }}
 
         '
+  mode: single
+- id: '1792694351961'
+  alias: 'Action: Turn on twig lights after sunset'
+  description: ''
+  triggers:
+  - trigger: numeric_state
+    entity_id:
+    - sun.sun
+    attribute: elevation
+    below: 10
+  conditions: []
+  actions:
+  - action: switch.turn_on
+    target:
+      entity_id:
+      - switch.lwrf_hall_socket_2
+    data: {}
   mode: single
