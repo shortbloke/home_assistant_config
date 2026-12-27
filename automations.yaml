@@ -78,14 +78,11 @@
       entity_id: switch.sonoff_loft_fan
   mode: single
 - id: '1615646609604'
-  alias: 'Schedule: Turn on in the morning and sunset'
+  alias: 'Schedule: Turn on in the morning'
   description: ''
   triggers:
   - trigger: time
     at: 06:30:00
-  - trigger: sun
-    event: sunset
-    offset: -01:00:00
   conditions: []
   actions:
   - action: switch.turn_on
@@ -658,6 +655,11 @@
   - action: switch.turn_on
     target:
       entity_id: switch.lwrf_hall_socket_1
+  - action: switch.turn_on
+    metadata: {}
+    target:
+      entity_id: switch.lwrf_displaycabinetlight
+    data: {}
   mode: single
 - id: '1675235683724'
   alias: Keep Hot Water above 30
