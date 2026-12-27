@@ -14,6 +14,14 @@ api:
   encryption:
     key: !secret api_encryption_key
 
+# Temporary: pin ESP-IDF 5.5.x because the tesla-ble library doesn't build on
+# ESP-IDF 6.x / mbedTLS 4 yet (see esphome-tesla-ble issues #438, #439).
+# Remove once the library's psa branch is merged.
+esp32:
+  framework:
+    type: esp-idf
+    version: 5.5.2
+
 external_components:
   source: github://PedroKTFC/esphome-tesla-ble
 
