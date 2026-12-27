@@ -112,7 +112,7 @@ template:
         availability: >
           {{ has_value('sensor.conservatory_left_today_s_consumption') and
              has_value('sensor.c_desk_right_today_s_consumption') and
-             has_value('sensor.conservatory_heater_electricity') and
+             has_value('sensor.conservatory_heater_total_energy') and
              has_value('sensor.conservatory_window_lamp_today_s_consumption') and
              has_value('sensor.3d_printer_today_s_consumption') and
              has_value('sensor.3d_printer_light_today_s_consumption') and
@@ -121,7 +121,7 @@ template:
           {{ (
             states('sensor.conservatory_left_today_s_consumption') | float(0) +
             states('sensor.c_desk_right_today_s_consumption') | float(0) +
-            states('sensor.conservatory_heater_electricity') | float(0) +
+            states('sensor.conservatory_heater_total_energy') | float(0) +
             states('sensor.conservatory_window_lamp_today_s_consumption') | float(0) +
             states('sensor.3d_printer_today_s_consumption') | float(0) +
             states('sensor.3d_printer_light_today_s_consumption') | float(0) +
