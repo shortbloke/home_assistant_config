@@ -1,0 +1,76 @@
+# Board: Sonoff TH
+# Definition: definitions/boards/sonoff_th/manifest.yaml
+
+esphome:
+  name: loft-fan
+  friendly_name: Loft Fan
+
+esp8266:
+  board: sonoff_th
+  restore_from_flash: true
+
+logger:
+
+api:
+  encryption:
+    key: !secret loft_fan_api_key
+
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: Loft Fan Fallback Hotspot
+    password: !secret loft_fan_ap_password
+
+captive_portal:
+
+status_led:
+  pin:
+    number: GPIO13
+    inverted: true
+
+switch:
+  - platform: gpio
+    id: relay
+    name: "Fan"
+    pin: GPIO12
+    restore_mode: RESTORE_DEFAULT_OFF
+
+binary_sensor:
+  - platform: gpio
+    id: button
+    pin:
+      number: GPIO0
+      mode: INPUT_PULLUP
+      inverted: true
+    on_press:
+      - switch.toggle: relay
+
+sensor:
+  - platform: dht
+    model: SI7021
+    pin: GPIO14
+    update_interval: 30s
+    temperature:
+      id: temperature
+      name: "Temperature"
+    humidity:
+      id: humidity
+      name: "Humidity"
+
+  - platform: template
+    name: "Dew point"
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    accuracy_decimals: 1
+    update_interval: 30s
+    lambda: |-
+      float t = id(temperature).state;
+      float h = id(humidity).state;
+      if (isnan(t) || isnan(h) || h <= 0) return {};
+      float g = logf(h / 100.0f) + (17.62f * t) / (243.12f + t);
+      return 243.12f * g / (17.62f - g);
