@@ -1271,3 +1271,48 @@
       - switch.lwrf_hall_socket_2
     data: {}
   mode: single
+- id: '1797087551136'
+  alias: Ironing Room Motion Sensor Watchdog
+  description: When Ironing Room motion sensor is unavailable for 10 mins, turn off
+    and back on the power to the zigbee strip lights that the sensor was probably
+    connected to. When the lights re-start they often come back in an powered on state,
+    so 1min after power cycling to allow time for Zigbee to reconnect, turn off all
+    the striplights.
+  triggers:
+  - trigger: state
+    entity_id:
+    - binary_sensor.motion_sensor_ironing_room
+    to:
+    - unavailable
+    for:
+      hours: 0
+      minutes: 10
+      seconds: 0
+  conditions: []
+  actions:
+  - action: switch.turn_off
+    metadata: {}
+    target:
+      entity_id: switch.sonoff_livingroom_sofa
+    data: {}
+  - delay:
+      hours: 0
+      minutes: 0
+      seconds: 10
+      milliseconds: 0
+  - action: switch.turn_on
+    metadata: {}
+    target:
+      entity_id: switch.sonoff_livingroom_sofa
+    data: {}
+  - delay:
+      hours: 0
+      minutes: 1
+      seconds: 0
+      milliseconds: 0
+  - action: light.turn_off
+    metadata: {}
+    target:
+      entity_id: light.morgan_s_strip_lights
+    data: {}
+  mode: single
