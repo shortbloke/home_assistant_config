@@ -16,7 +16,7 @@ substitutions:
 
   # Webserver credentials ⬇ #
   web_username: 'glow'
-  web_password: 'esphome'
+  web_password: !secret home_assistant_glow_mr_web_password
 
 dashboard_import:
   package_import_url: github://klaasnicolaas/home-assistant-glow/home_assistant_glow.yaml
