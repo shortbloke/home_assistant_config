@@ -46,3 +46,15 @@ __pycache__/
 /zwcfg_*.xml
 /zwscene.xml
 /neighbours/
+
+# Never publish secrets, keys, or personal media
+secrets.yaml
+.env
+*.pem
+*.key
+*.p12
+/www/**/*.png
+/www/**/*.jpg
+/www/**/*.jpeg
+/www/**/*.mp3
+/www/**/*.mp4

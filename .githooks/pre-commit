@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Block commits that would publish secrets or personal files.
+
+Enable once per clone:  git config core.hooksPath .githooks
+"""
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+BLOCKED_PATHS = re.compile(
+    r"(^|/)secrets\.yaml$|(^|/)\.storage/|(^|/)\.cloud/|(^|/)\.env$"
+    r"|\.(pem|key|p12)$|^www/(?!community/).*\.(png|jpe?g|gif|webp|heic|mp3|mp4|wav)$",
+    re.I,
+)
+LITERAL = re.compile(
+    r"""^\s*#?\s*-?\s*["']?[\w-]*(password|passwd|psk|api_key|apikey|token|secret|key)["']?"""
+    r"""\s*[:=]\s*["']?(?!!secret|!env|!include|\$|\{|\[)([^\s"'#,]{6,})""",
+    re.I,
+)
+
+
+def git(*args):
+    return subprocess.run(
+        ["git", *args], capture_output=True, check=True
+    ).stdout.decode("utf-8", "replace")
+
+
+root = Path(git("rev-parse", "--show-toplevel").strip())
+problems = []
+
+secrets = {}
+for name in ("secrets.yaml", "esphome/secrets.yaml"):
+    path = root / name
+    if path.exists():
+        for line in path.read_text(errors="replace").splitlines():
+            match = re.match(r"^([\w-]+):\s*(.+?)\s*$", line)
+            if match:
+                value = match.group(2).strip("\"'")
+                # Short values and file paths cause false positives.
+                if len(value) >= 8 and not value.startswith("/"):
+                    secrets[value] = match.group(1)
+
+files = git("diff", "--cached", "--name-only", "-z", "--diff-filter=ACMR")
+for name in filter(None, files.split("\0")):
+    if BLOCKED_PATHS.search(name):
+        problems.append(f"{name}: this kind of file must not be committed")
+        continue
+    diff = git("diff", "--cached", "-U0", "--no-color", "--", name)
+    for line in diff.splitlines():
+        if not line.startswith("+") or line.startswith("+++"):
+            continue
+        added = line[1:]
+        for value, key in secrets.items():
+            if value in added:
+                problems.append(f"{name}: contains the value of secret '{key}'")
+        if name.endswith((".yaml", ".yml", ".json")) and LITERAL.search(added):
+            problems.append(f"{name}: literal credential, use !secret instead")
+
+if problems:
+    print("Commit blocked:", *sorted(set(problems)), sep="\n  ", file=sys.stderr)
+    sys.exit(1)
+
+gitleaks = shutil.which("gitleaks") or shutil.which(
+    "gitleaks", path="/opt/homebrew/bin:/usr/local/bin"
+)
+if not gitleaks:
+    sys.exit("Commit blocked: gitleaks is not installed (brew install gitleaks).")
+sys.exit(
+    subprocess.run(
+        [gitleaks, "git", "--pre-commit", "--staged", "--redact", "--no-banner"],
+        cwd=root,
+    ).returncode
+)
