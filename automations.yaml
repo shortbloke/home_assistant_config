@@ -1293,7 +1293,7 @@
   - action: switch.turn_off
     metadata: {}
     target:
-      entity_id: switch.sonoff_livingroom_sofa
+      entity_id: switch.morgan_striplights_plug
     data: {}
   - delay:
       hours: 0
@@ -1303,7 +1303,7 @@
   - action: switch.turn_on
     metadata: {}
     target:
-      entity_id: switch.sonoff_livingroom_sofa
+      entity_id: switch.morgan_striplights_plug
     data: {}
   - delay:
       hours: 0
