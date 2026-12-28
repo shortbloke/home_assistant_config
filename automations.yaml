@@ -1352,3 +1352,36 @@
     target:
       entity_id: light.utility_room_utility_room_light_switch
   mode: single
+- id: '1798469722773'
+  alias: Turn off kitchen lights when occupancy clears
+  description: ''
+  triggers:
+  - options:
+      behavior: each
+      for:
+        hours: 0
+        minutes: 2
+        seconds: 0
+    target:
+      entity_id: binary_sensor.kitchen_presence_sensor_occupancy
+    trigger: occupancy.cleared
+  conditions:
+  - condition: light.is_on
+    options:
+      behavior: any
+      for: 00:00:00
+    target:
+      entity_id:
+      - light.kitchen_kitchen_downlights
+      - light.kitchen_kitchen_under_cabinet_lights
+      - light.kitchen_kitchen_display_cabinet_lights
+  actions:
+  - action: light.turn_off
+    data: {}
+    metadata: {}
+    target:
+      entity_id:
+      - light.kitchen_kitchen_downlights
+      - light.kitchen_kitchen_under_cabinet_lights
+      - light.kitchen_kitchen_display_cabinet_lights
+  mode: single
