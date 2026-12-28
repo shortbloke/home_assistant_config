@@ -15,7 +15,8 @@ template:
         state: >
           {{ (
             states('sensor.loft_ups_current_consumption') | float(0) +
-            states('sensor.loft2_current_consumption') | float(0)
+            states('sensor.loft2_current_consumption') | float(0) +
+            states('sensor.morgan_striplights_plug_power') | float(0)
           ) | round(3) }}
 
       - name: "Power Today - Loft"
@@ -30,7 +31,8 @@ template:
         state: >
           {{ (
             states('sensor.loft_ups_today_s_consumption') | float(0) +
-            states('sensor.loft2_today_s_consumption') | float(0)
+            states('sensor.loft2_today_s_consumption') | float(0) +
+            states('sensor.loft_morgan_striplights_plug_energy_today') | float(0)
           ) | round(3) }}
 
       - name: "Loft Main UPS Feed Cost Today"
