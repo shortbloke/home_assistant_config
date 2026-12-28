@@ -1385,3 +1385,27 @@
       - light.kitchen_kitchen_under_cabinet_lights
       - light.kitchen_kitchen_display_cabinet_lights
   mode: single
+- id: '1798473895160'
+  alias: Turn on kitchen cabinet lights when dark and occupied
+  description: 'Provides a minimal amount of light when someone enters a dark kitchen:
+    turns on the under cabinet and display cabinet lights if it is below 15 lux and
+    the downlights are off.'
+  triggers:
+  - entity_id: binary_sensor.kitchen_presence_sensor_occupancy
+    from: 'off'
+    to: 'on'
+    trigger: state
+  conditions:
+  - condition: state
+    entity_id: light.kitchen_kitchen_downlights
+    state: 'off'
+  - below: 15
+    condition: numeric_state
+    entity_id: sensor.kitchen_presence_sensor_illuminance
+  actions:
+  - action: light.turn_on
+    target:
+      entity_id:
+      - light.kitchen_kitchen_under_cabinet_lights
+      - light.kitchen_kitchen_display_cabinet_lights
+  mode: single
