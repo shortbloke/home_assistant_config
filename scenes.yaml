@@ -53,7 +53,7 @@
       assumed_state: true
       state: 'off'
     light.lwrf_livingroom_main:
-      brightness: 27
+      brightness: 30
       friendly_name: Downlights
       icon: mdi:ceiling-light
       assumed_state: true
