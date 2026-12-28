@@ -27,7 +27,8 @@ template:
         state_class: total_increasing
         availability: >
           {{ has_value('sensor.loft_ups_today_s_consumption') and
-             has_value('sensor.loft2_today_s_consumption') }}
+             has_value('sensor.loft2_today_s_consumption') and
+             has_value('sensor.loft_morgan_striplights_plug_energy_today') }}
         state: >
           {{ (
             states('sensor.loft_ups_today_s_consumption') | float(0) +
