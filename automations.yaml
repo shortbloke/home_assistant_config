@@ -1360,7 +1360,7 @@
       behavior: each
       for:
         hours: 0
-        minutes: 2
+        minutes: 30
         seconds: 0
     target:
       entity_id: binary_sensor.kitchen_presence_sensor_occupancy
