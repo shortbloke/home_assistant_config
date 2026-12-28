@@ -1316,3 +1316,39 @@
       entity_id: light.morgan_s_strip_lights
     data: {}
   mode: single
+- id: '1798467718160'
+  alias: Turn on utility light when presence detected
+  description: ''
+  triggers:
+  - options:
+      behavior: each
+      for: 00:00:00
+    target:
+      entity_id: binary_sensor.aqara_presence_sensor_fp300_occupancy
+    trigger: occupancy.detected
+  conditions: []
+  actions:
+  - action: light.turn_on
+    data: {}
+    metadata: {}
+    target:
+      entity_id: light.utility_room_utility_room_light_switch
+  mode: single
+- id: '1798467881832'
+  alias: Turn off utility light when presence cleared
+  description: ''
+  triggers:
+  - options:
+      behavior: each
+      for: 00:00:00
+    target:
+      entity_id: binary_sensor.aqara_presence_sensor_fp300_occupancy
+    trigger: occupancy.cleared
+  conditions: []
+  actions:
+  - action: light.turn_off
+    data: {}
+    metadata: {}
+    target:
+      entity_id: light.utility_room_utility_room_light_switch
+  mode: single
