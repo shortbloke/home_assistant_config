@@ -1409,3 +1409,37 @@
       - light.kitchen_kitchen_under_cabinet_lights
       - light.kitchen_kitchen_display_cabinet_lights
   mode: single
+- id: '1798572980680'
+  alias: Turn off garage light when no motion
+  description: Idempotent. Turns the garage light off once it is on and both garage
+    motion sensors (ESPHome water softener and Zigbee) have been clear for 5 minutes.
+    Also covers the light being switched on with no motion detected.
+  triggers:
+  - entity_id:
+    - binary_sensor.garage_monitor_motion
+    - binary_sensor.motion_sensor_garage
+    for:
+      minutes: 5
+    to: 'off'
+    trigger: state
+  - entity_id: switch.garage_garage_light
+    for:
+      minutes: 5
+    to: 'on'
+    trigger: state
+  conditions:
+  - condition: state
+    entity_id: switch.garage_garage_light
+    state: 'on'
+  - condition: state
+    entity_id:
+    - binary_sensor.garage_monitor_motion
+    - binary_sensor.motion_sensor_garage
+    for:
+      minutes: 5
+    state: 'off'
+  actions:
+  - action: switch.turn_off
+    target:
+      entity_id: switch.garage_garage_light
+  mode: single
